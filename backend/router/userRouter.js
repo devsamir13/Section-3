@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Model = require('../models/userModel');
 const jwt = require('jsonwebtoken');
+const userAuth = require('../middlewares/auth');
 require('dotenv').config();
 
 
@@ -22,8 +23,7 @@ router.post('/add', (req, res) => {
 
 // getall
 
-
-router.get('/getall',(req,res)=>{
+router.get('/getall', userAuth, (req,res)=>{
     Model.find().then((result) =>{
       res.status(200).json(result);
     })

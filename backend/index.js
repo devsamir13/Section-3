@@ -23,7 +23,7 @@ app.get('/add', (req,res)=>{
     res.send('response from add');
 })
 //update
-app.get('/update', (req,res)=>{
+app.get('/update',  (req,res)=>{
     res.send('response from update');
 })
 //delete
